@@ -1,0 +1,69 @@
+{
+  "title": "NSW Boat Registrations and Licences",
+  "publisher": "Transport for NSW",
+  "coverage": "New South Wales",
+  "description": "Monthly counts of registered recreational boats and active boating licences by postcode, including personal watercraft.",
+  "source_url": "https://opendata.transport.nsw.gov.au/dataset/nsw-boat-registrations-and-licences",
+  "licence": "Creative Commons Attribution",
+  "licence_id": "CC BY",
+  "refresh_cadence": "Monthly",
+  "format": "XLSX",
+  "dataset_id": "fda895ba-89ae-4f77-92f7-34276d76547d",
+  "metadata_modified": "2026-12-02T22:24:50.838503",
+  "field_note": "These labels describe the catalogue entry. Spreadsheet column headings may differ.",
+  "fields": [
+    {
+      "name": "Postcode",
+      "role": "Location",
+      "description": "NSW postcode for registrations. Licences use the postcode of the holder’s postal address."
+    },
+    {
+      "name": "Display name",
+      "role": "Category",
+      "description": "Label used to group registrations and licences in the published reports."
+    },
+    {
+      "name": "Registered boats",
+      "role": "Count",
+      "description": "Number of registered recreational vessels (RV) and recreational personal watercraft (PWCR)."
+    },
+    {
+      "name": "Active licences",
+      "role": "Count",
+      "description": "Number of active general boat and personal watercraft (PWC) licences."
+    }
+  ],
+  "fetched_at": "2026-12-30T19:47:46+00:00",
+  "sources": [
+    {
+      "name": "data.gov.au",
+      "label": "data_gov_au_ckan",
+      "url": "https://data.gov.au/data/api/3/action/package_search?q=business&rows=5",
+      "http_code": "503",
+      "usable": false,
+      "bytes": 211725,
+      "sha256": "20b300b316c1a3a31c200fe32b5ee0356695337b5ad74ef54a40e7bb9f9c86a8",
+      "status": "source unavailable (HTTP 503)"
+    },
+    {
+      "name": "Australian Bureau of Statistics",
+      "label": "abs_api",
+      "url": "https://api.abs.gov.au/",
+      "http_code": "000",
+      "usable": false,
+      "bytes": 0,
+      "sha256": null,
+      "status": "source unavailable (HTTP 000)"
+    },
+    {
+      "name": "Data.NSW",
+      "label": "data_nsw_ckan",
+      "url": "https://data.nsw.gov.au/data/api/3/action/package_search?q=licence&rows=3",
+      "http_code": "200",
+      "usable": true,
+      "bytes": 97977,
+      "sha256": "8bc11e9e863a0983091ed56020b8cc5d02084c5cce06c543d5a7debb0492b137",
+      "status": "Catalogue record available"
+    }
+  ]
+}

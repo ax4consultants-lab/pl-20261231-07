@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Public Dataset Reference</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e43;--text:#385265;--teal:#006f72;--line:#dce6ea;--muted:#546d7c}
+body{margin:0;color:var(--ink);background:white;font:16px/1.5 Lato,"Segoe UI",Arial,sans-serif}
+.wrap{width:min(1160px,90%);margin:auto}
+a{color:inherit;text-decoration:none}
+button,.button{cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;border:none;color:inherit;background:none}
+button:hover,.button:hover{background:#e0f2f2}
+:focus-visible{outline:3px solid #cc6700;outline-offset:4px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.top,.brand,nav{display:flex;align-items:center}
+.top{height:78px;gap:42px}
+.brand{margin-right:auto;gap:12px;font-size:21px;line-height:1.15;letter-spacing:-.65px;font-weight:900}
+.brand svg{width:36px;height:38px;flex:none}
+nav{height:100%;gap:32px}
+nav a{display:flex;height:100%;align-items:center;font-size:15px;font-weight:700;color:var(--text);position:relative}
+nav a[aria-current],nav a:hover{color:var(--teal)}
+nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#058488}
+.button{background:var(--teal);color:white;font-size:14px;font-weight:700;padding:11px 17px;border-radius:8px;white-space:nowrap}
+.button:hover{background:#00575c}
+.button .icon{width:18px}
+#overview{position:relative;isolation:isolate;overflow:hidden;background:#eff9f9}
+.scene{position:absolute;z-index:-1;height:100%;width:calc(50% + 152px);left:calc(50% - 152px);bottom:0}
+.intro{padding:54px 0 56px}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--teal);font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1.9px}
+.eyebrow svg{width:28px;height:21px;stroke-width:2.3}
+h1,h2,p,dl,dd{margin:0}
+h1{margin:16px 0 18px;max-width:11.35em;font-size:clamp(40px,4.2vw,56px);letter-spacing:-.041em;font-weight:900;line-height:1.07}
+.intro p{font-size:19px;color:var(--text);line-height:1.55;max-width:min(520px,46%)}
+.grid{display:grid;grid-template-columns:1fr 32%;gap:4%;margin-top:44px}
+#fields,#sources{scroll-margin-top:106px}
+h2{font-weight:900;font-size:27px;letter-spacing:-.75px;line-height:1.25;display:flex;align-items:center;gap:12px}
+.total{background:#e3f5f2;color:var(--teal);font-size:15px;letter-spacing:0;line-height:26px;min-width:27px;text-align:center;border-radius:8px}
+table{width:100%;border:1px solid var(--line);border-spacing:0;border-radius:12px;overflow:hidden;text-align:left;margin-top:21px;color:var(--text);font-size:15.5px}
+td,th{padding:18px 20px;vertical-align:baseline}
+thead{background:#f4f8fa;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1.2px}
+thead th{padding-block:13px;font-weight:900}
+tbody :is(th,td){border-top:1px solid var(--line)}
+tbody th{font-weight:700;white-space:nowrap;color:var(--ink);font-size:16px}
+.role{display:inline-block;line-height:1.4;font-size:13px;font-weight:700;background:#e0f5ed;color:#09674e;padding:3px 10px;border-radius:6px}
+[data-role=Location]{color:#255fa0;background:#e7f1ff}
+[data-role=Category]{color:#68469c;background:#f1ecfc}
+.note{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--muted);margin-top:17px}
+.note .icon{width:17px;margin-top:1px}
+aside{align-self:start;border:1px solid var(--line);background:#f7fafb;border-radius:14px;padding:24px 26px}
+aside h2{font-size:22px}
+dl{margin-top:8px}
+dl>div{display:grid;grid-template-columns:1fr 1.32fr;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+dt,.source-label{display:flex;align-items:center;gap:11px;color:var(--text)}
+dt svg,.source-label svg{color:var(--teal)}
+dd{font-weight:700;text-align:right}
+.source-label{margin:15px 0 7px;font-size:15px}
+.url{display:flex;align-items:flex-start;gap:8px}
+#url{overflow-wrap:anywhere;color:var(--teal);font-size:14px;user-select:all}
+#copy{position:relative;width:33px;height:33px;flex:none;border:1px solid #c9dbdf;border-radius:7px;color:var(--teal);background:white}
+#copy:hover{background:#e3f4f5}
+#copy .icon{width:17px}
+#feedback:not(:empty){position:absolute;bottom:115%;right:0;white-space:nowrap;border-radius:6px;color:white;background:var(--ink);font-size:13px;padding:4px 10px}
+#sources{margin-top:42px;padding:33px 0 55px;border-top:1px solid var(--line)}
+#sources p{font-size:15px;color:var(--muted);margin-top:9px}
+ul{padding:0;list-style:none;margin:20px 0 0}
+li{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+li span{font-weight:700}
+li small{font-size:14px;color:var(--muted)}
+li .status{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:400;color:var(--text)}
+.status:before{content:'';width:8px;height:8px;border-radius:50%;background:#cf8125}
+.available:before{background:#008574}
+@media(min-width:1500px){.scene{width:calc(50% + 152px);height:auto;top:50%;transform:translateY(-50%)}}
+@media(max-width:1100px){
+ .top{gap:25px}nav{gap:22px}.intro{padding-block:46px}.scene{left:36%;width:73%}
+ .grid{gap:3%;grid-template-columns:1fr 34%}td,th{padding:16px 13px}aside{padding:21px 18px}
+ dl>div{grid-template-columns:auto 1fr}dt{gap:7px}
+}
+@media(max-width:920px){
+ .brand{font-size:18px;gap:8px}.top{gap:17px}nav{gap:17px}.button{padding:10px}
+ .grid{grid-template-columns:100%;gap:32px}
+ .intro p{font-size:17px;max-width:49%}.intro{padding-block:36px}.scene{width:74%;left:37%}
+ .intro h1{font-size:4.5vw}.grid{margin-top:32px}aside{padding:24px}td,th{padding:17px}
+}
+@media(max-width:760px){
+ .top{height:auto;flex-wrap:wrap;gap:0;padding-top:14px}nav{order:3;flex:1 0 100%;height:49px;gap:26px}nav a{font-size:14px}
+ .brand svg{width:28px}.brand{font-size:17px}.button{font-size:13px;padding:8px 10px;gap:6px}
+ #fields,#sources{scroll-margin-top:124px}
+ .scene{position:relative;display:block;width:114%;margin:-5% 0 0 -14%;left:auto;height:auto}
+ .intro{padding:30px 0 0}.intro h1{font-size:clamp(31px,7.9vw,44px);margin:12px 0}.intro p{max-width:540px;font-size:16px}
+ .eyebrow{font-size:11px}h2{font-size:24px}
+ li{align-items:baseline;flex-wrap:wrap;gap:3px 8px}li .status{margin:0;flex-basis:100%;font-size:14px}
+}
+@media(max-width:580px){
+ .brand{max-width:48%;font-size:16px}.brand svg{width:26px}
+ table,tbody,tbody th,td{display:block}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:1fr auto;padding:16px;gap:7px}
+ tbody tr+tr{border-top:1px solid var(--line)}
+ tbody :is(th,td){padding:0;border:0}td:last-child{grid-column:1/-1}td{font-size:15px}
+ aside{padding:20px 16px}.grid{margin-top:26px}#sources{margin-top:32px}
+}
+@media(max-width:360px){.brand svg{display:none}.button{padding:7px}.wrap{width:92%}}
+@media print{header{position:static}.top{height:50px}nav,.button,#copy,.scene{display:none}.intro{padding:20px 0}.intro p{max-width:none}.grid{margin-top:15px}#sources,aside,tr{break-inside:avoid}}
+#overview{scroll-margin-top:120px}
+@media(max-width:760px){.scene{mask-image:linear-gradient(transparent,#000 26%)}}
+@media(min-width:1650px){.scene{top:auto;bottom:-35px;transform:none}}
+@media(min-width:1950px){.scene{width:1160px;mask-image:linear-gradient(90deg,black 85%,transparent)}}
+</style>
+<noscript><style>#copy,#download{display:none}</style></noscript>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#overview">
+   <svg viewBox="0 0 38 38" aria-hidden="true"><path fill="#0d3e58" d="m1 26 18-9 18 9-18 10Z"/><path stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="#008487" d="m1 18 18-9 18 9-18 10Z"/><path stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="#12b7ad" d="m1 10 18-9 18 9-18 10Z"/></svg>
+   Public Dataset Reference
+  </a>
+  <nav aria-label="On this page"><a href="#overview" aria-current="location">Overview</a><a href="#fields">Fields</a><a href="#sources">Sources</a></nav>
+  <a class="button" id="download" download="data.json"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download JSON</a>
+ </div>
+</header>
+<main>
+ <section id="overview" aria-labelledby="title">
+  <div class="wrap intro">
+   <div class="eyebrow"><svg class="icon" viewBox="0 0 28 22" aria-hidden="true"><path d="M2 5q3-3 6 0t6 0 6 0 6 0M2 11q3-3 6 0t6 0 6 0 6 0M2 17q3-3 6 0t6 0 6 0 6 0"/></svg><span id="region">New South Wales</span></div>
+   <h1 id="title">NSW Boat Registrations and Licences</h1>
+   <p id="summary">Monthly counts of registered recreational boats and active boating licences by postcode, including personal watercraft.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 870 380" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+   <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b3e4ee"/><stop offset=".62" stop-color="#fffae7"/></linearGradient>
+    <linearGradient id="sea" x2=".18" y2="1"><stop stop-color="#89deda"/><stop offset=".45" stop-color="#40bcc4"/><stop offset="1" stop-color="#008496"/></linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb65a"/><stop offset="1" stop-color="#ffe192"/></linearGradient>
+    <linearGradient id="mist"><stop stop-color="#eff9f9"/><stop offset=".12" stop-color="#eff9f9" stop-opacity=".98"/><stop offset=".35" stop-color="#eff9f9" stop-opacity=".43"/><stop offset=".58" stop-color="#eff9f9" stop-opacity="0"/></linearGradient>
+    <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#21647b"/><stop offset="1" stop-color="#082e49"/></linearGradient>
+    <path id="gull" d="M-16-5Q-4-6 0 2Q6-6 16-5Q6-2 0 6Q-5-2-16-5" fill="#18455b"/>
+    <g id="yacht"><path fill="#fffef5" d="M0 0v-48L-22-1ZM3-41V0l12 1Z"/><path fill="#378497" d="M-25 3h44l-5 6h-31Z"/><path fill="#dbfaf1" d="M-22 11h48l-46 2Z"/></g>
+   </defs>
+   <path fill="url(#sky)" d="M0 0h870v250H0z"/>
+   <circle cx="564" cy="135" r="82" fill="url(#sun)"/>
+   <g fill="#fff" opacity=".8">
+    <path d="M166 128q13-12 40-11 7-22 35-18 32-52 71-3 27-2 33 15 36-3 55 16Z"/>
+    <path d="M592 97q9-10 34-9 16-24 40-16 30-54 76-7 26-2 33 14 38 1 58 18Z"/>
+    <path d="M478 149q15-8 48-5 17-11 40-5 12-21 39-5 27-2 40 16Z" opacity=".74"/>
+    <path d="M255 145h95l-99 3zm405-36h81l-45 3Z"/>
+   </g>
+   <use href="#gull" transform="translate(398 82) rotate(-12) scale(1.1)"/>
+   <use href="#gull" transform="translate(438 60) rotate(13) scale(.78)"/>
+   <use href="#gull" transform="translate(455 99) rotate(6) scale(.56)"/>
+   <path fill="#acdadb" d="M0 214 104 199l42 5 75-17 24 4 12-4 16 5 19-2 74 23 102 3 35-16 49 3 58-21 43-4 82-37 135 2v110H0Z"/>
+   <path fill="#78bdc6" d="m0 233 136-15 37-17 98 8 57 16 181-7 44-13 28-2 101-34 96-8 92-33v109H0Z"/>
+   <path fill="#448f9f" d="M531 236q42-18 92-22l47-21 28-8 13-7 73-12 86-28v110Z"/>
+   <g transform="translate(744 110)">
+    <path fill="#faf7df" d="M-8 15H8l7 63h-30Z"/>
+    <path fill="#bbd4d0" d="M3 15h5l7 63H5Z"/>
+    <path fill="#e76b40" d="M-10 34h20l1.5 14h-23Z"/>
+    <path fill="#15475b" d="M-12 12h24v4h-24zM-7-3H7v14H-7zm-3 0L0-10 10-3ZM-4 63h5v13h-5zm1-41h3v6h-3z"/>
+    <path fill="#ffe59e" d="M-5 0H5v8H-5Z"/>
+    <path stroke="#10455b" stroke-width="1.6" fill="none" d="M0-8v-6M-11 12V6h22v6"/>
+    <path fill="#fff6da" d="M13 57h33v15H14Z"/><path fill="#d66443" d="m9 58 8-8h24l9 8Z"/>
+   </g>
+   <path fill="#286c72" d="m639 224 37-25 23-5 5-8 30-7q9-7 25-4 12-7 27-5 8-9 14-6 4-17 14-10 4-18 18-11 10-15 20-7 5-14 18-10v114Z"/>
+   <path fill="#184e60" d="m591 239 39-15 29 1 28-15 39-1 29-19 41-4 28-18 46-14v92Z"/>
+   <path fill="#287688" d="m710 239 44-11 30-19 26 3 18-20 42-9v61Z"/>
+   <path fill="url(#sea)" d="M0 238h870v142H0z"/>
+   <path fill="#e4ffff" d="M101 244h323l-99 3H168Zm455-3h155l-101 3ZM0 257l236-2-60 4Zm644 1 169-4-93 5Zm69 10 141-2-48 4Zm-103 9 97-3-45 6Z"/>
+   <use href="#yacht" transform="translate(258 247) scale(.84)"/>
+   <use href="#yacht" transform="translate(672 245) scale(.63)"/>
+   <use href="#yacht" transform="translate(220 239) scale(.44)"/>
+   <path fill="#caefea" d="M32 276q73-9 196-2l-78 8Zm572 22 119-14 48 2-87 9 167-8-85 13Z"/>
+   <path fill="#078ea3" d="m607 320 135-13-30 10 158-16v37l-148 4-66-11-134 3Zm-432-12 89-11 34 7 40-3 94 14-196 22Z"/>
+   <path fill="#006482" d="M0 366q118-6 214-33l-41 16q72-12 155-8l120-16 92 6 89-3-43 14 104-1 64-13-20 12 136-11v51H0Z"/>
+   <path fill="#2bb7b8" d="m357 375 159-22 126 1-36 8 197-9-108 17-62 1-77 9H293Zm388 0 125-27v32H750Z"/>
+   <path fill="url(#mist)" d="M0 0h870v380H0z"/>
+   <g transform="rotate(-4 465 280)" stroke-linejoin="round">
+    <path fill="#0e3b54" d="M564 246h56l6 48-20 14-45-6Z"/>
+    <path fill="#113047" d="M589 269v-21q1-14 12-14h28q10 0 10 19l-7 31h-32Z"/>
+    <path fill="#39647b" d="M590 251q1-14 11-14h27l8 9-36-1Z"/><path fill="#ec6a43" d="m600 255 36-2-2 5-22 2Z"/>
+    <path fill="none" stroke="#1b4559" stroke-width="3" d="M319 242v-27q0-6 9-6l87 6m-55-2v31m142-42 38 55m-52-101 23-60m-36 85 5-47"/>
+    <path fill="#ef6d3d" d="m505 109 32 10-36 4Z"/>
+    <path fill="#fffdf0" d="M470 156v-8q0-4 5-4h16q4 0 4 4v8Z"/>
+    <path fill="#fafffa" d="m357 230 47-12 39-56h70l-2 77Z"/>
+    <path fill="#bddde0" d="m368 229 48-9 37-54h9l-18 55 70-3 7 18-143 7Z"/>
+    <path fill="url(#glass)" d="m413 216 34-47h14l-22 46Zm34-1 21-46h13v46Zm39-46h19l1 45h-20Z"/>
+    <path fill="#6da6b2" d="m420 208 28-37h6Zm34-5 15-32h8Zm34-8v-24h12Z"/>
+    <path fill="#0a3850" d="m424 160 102-2-5 10-82-1Z"/>
+    <path fill="#fffdf5" d="m410 159 35-6 76 1 10 6-117 2Z"/>
+    <path fill="#153d51" d="m391 227 16-4 23 4-4 5h-35Z"/>
+    <path fill="#fffdf6" d="M293 224q104 5 218 12l11 13h74l-3 47H368q-51-35-75-72Z"/>
+    <path fill="#bad9de" d="M295 228q119 13 215 10l11 13 72 1-52 8-194-8Z"/>
+    <path fill="#0b3c58" d="M298 237q145 25 302 23l-9 49-204 2q-51-23-89-74Z"/>
+    <path fill="#092d49" d="M319 256q79 44 274 35l-3 19H381Z"/>
+    <path fill="#ed6340" d="M301 240q138 26 298 23l-2 8q-174-1-289-23Z"/>
+    <path fill="#fffaf0" d="M309 249q118 26 288 24v3q-167-3-284-23Z"/>
+    <path fill="none" stroke="#153f53" stroke-width="4" d="M291 224q63 8 136 8m94 16h77"/>
+    <path fill="#193e53" d="M361 238h23l6 6-22-1Zm40 3h23l4 6-22-1Z"/>
+    <circle cx="329" cy="233" r="3" fill="#bedee0" stroke="#10374f" stroke-width="1.6"/>
+   </g>
+   <path fill="#92e4e0" d="M230 314q34-26 84-18l-14-10 49 8-32-25q42 22 73 26l57 14 97-2 62-24-4 10 70-21-20 16 83-13-29 17 152-6-113 21 26 2-137 17-104-4-101 10-84-15Z"/>
+   <path fill="#fffefa" d="M231 312q48-19 101-12l-27-13 58 12-21-20 53 23 35 4-4 5 82 2-98 6-69-9-32 2 9-5Zm282-3 85-18-17 10 76-23-17 16 82-13-46 16 126-6-55 9-104 4 9-6-74 15Z"/>
+   <path fill="#e8fffb" d="m266 323 78-6 62 11-50-2-18-5Zm196 12 88-13 98 1-99 6Zm132 9 142-26-47 14ZM352 356l106-13-39 8Zm394-5 97-15-45 11Zm-24 13 89-3-59 6Z"/>
+   <g fill="white"><circle cx="313" cy="279" r="3"/><circle cx="307" cy="270" r="1.5"/><circle cx="330" cy="286" r="2"/><circle cx="294" cy="287" r="2"/><circle cx="655" cy="268" r="3"/><circle cx="668" cy="262" r="1.5"/><circle cx="674" cy="278" r="2"/></g>
+  </svg>
+
+ </section>
+ <div class="wrap grid">
+  <section id="fields" aria-labelledby="field-title">
+   <h2 id="field-title">Dataset fields <span class="total">4</span></h2>
+   <table aria-labelledby="field-title" aria-describedby="field-note">
+    <thead><tr><th scope="col">Field</th><th scope="col">Role</th><th scope="col">Description</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Postcode</th><td><span class="role" data-role="Location">Location</span></td><td>NSW postcode for registrations. Licences use the postcode of the holder’s postal address.</td></tr>
+     <tr><th scope="row">Display name</th><td><span class="role" data-role="Category">Category</span></td><td>Label used to group registrations and licences in the published reports.</td></tr>
+     <tr><th scope="row">Registered boats</th><td><span class="role" data-role="Count">Count</span></td><td>Number of registered recreational vessels (RV) and recreational personal watercraft (PWCR).</td></tr>
+     <tr><th scope="row">Active licences</th><td><span class="role" data-role="Count">Count</span></td><td>Number of active general boat and personal watercraft (PWC) licences.</td></tr>
+    </tbody>
+   </table>
+   <p class="note" id="field-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></svg>These labels describe the catalogue entry. Spreadsheet column headings may differ.</p>
+  </section>
+  <aside aria-labelledby="details">
+   <h2 id="details">Dataset details</h2>
+   <dl>
+    <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 12 3l10 6ZM3 21h18M6 12v6m6-6v6m6-6v6"/></svg>Publisher</dt><dd>Transport for NSW</dd></div>
+    <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-16 0q0 5 8 12 8-7 8-12Z"/><circle cx="12" cy="10" r="2.7"/></svg>Coverage</dt><dd>New South Wales</dd></div>
+    <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-4l3 3m0-6v6h-6m6 5a9 9 0 0 1-15 4l-3-3m0 6v-6h6"/></svg>Refresh</dt><dd>Monthly</dd></div>
+    <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8m-8 4h8"/></svg>File format</dt><dd>XLSX</dd></div>
+    <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15 9a4.25 4.25 0 1 0 0 6"/></svg>Licence</dt><dd>Creative Commons Attribution (CC BY)</dd></div>
+   </dl>
+   <div class="source-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 2-2a5.7 5.7 0 0 1 8 8l-3 3a5.7 5.7 0 0 1-8 0m5 3-2 2a5.7 5.7 0 0 1-8-8l3-3a5.7 5.7 0 0 1 8 0"/></svg>Source URL</div>
+   <div class="url">
+    <span id="url">https://opendata.transport.nsw.gov.au/dataset/nsw-boat-registrations-and-licences</span>
+    <button id="copy" type="button" title="Copy source URL" aria-label="Copy source URL">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+     <span role="status" id="feedback"></span>
+    </button>
+   </div>
+  </aside>
+ </div>
+ <section class="wrap" id="sources" aria-labelledby="source-title">
+  <h2 id="source-title">Source availability</h2>
+  <p>Catalogue snapshot from <time datetime="2026-12-30T19:47:46+00:00">31 December 2026</time> (NSW time). Data.NSW supplied the record for this page.</p>
+  <ul>
+   <li><span>data.gov.au</span><small>data_gov_au_ckan</small><span class="status">source unavailable (HTTP 503)</span></li>
+   <li><span>Australian Bureau of Statistics</span><small>abs_api</small><span class="status">source unavailable (HTTP 000)</span></li>
+   <li><span>Data.NSW</span><small>data_nsw_ckan</small><span class="status available">Catalogue record available</span></li>
+  </ul>
+ </section>
+</main>
+<!-- Pre-rendered from data.json. Keep its exact bytes here for standalone downloads. -->
+<script type="application/json" id="data">
+{
+  "title": "NSW Boat Registrations and Licences",
+  "publisher": "Transport for NSW",
+  "coverage": "New South Wales",
+  "description": "Monthly counts of registered recreational boats and active boating licences by postcode, including personal watercraft.",
+  "source_url": "https://opendata.transport.nsw.gov.au/dataset/nsw-boat-registrations-and-licences",
+  "licence": "Creative Commons Attribution",
+  "licence_id": "CC BY",
+  "refresh_cadence": "Monthly",
+  "format": "XLSX",
+  "dataset_id": "fda895ba-89ae-4f77-92f7-34276d76547d",
+  "metadata_modified": "2026-12-02T22:24:50.838503",
+  "field_note": "These labels describe the catalogue entry. Spreadsheet column headings may differ.",
+  "fields": [
+    {
+      "name": "Postcode",
+      "role": "Location",
+      "description": "NSW postcode for registrations. Licences use the postcode of the holder’s postal address."
+    },
+    {
+      "name": "Display name",
+      "role": "Category",
+      "description": "Label used to group registrations and licences in the published reports."
+    },
+    {
+      "name": "Registered boats",
+      "role": "Count",
+      "description": "Number of registered recreational vessels (RV) and recreational personal watercraft (PWCR)."
+    },
+    {
+      "name": "Active licences",
+      "role": "Count",
+      "description": "Number of active general boat and personal watercraft (PWC) licences."
+    }
+  ],
+  "fetched_at": "2026-12-30T19:47:46+00:00",
+  "sources": [
+    {
+      "name": "data.gov.au",
+      "label": "data_gov_au_ckan",
+      "url": "https://data.gov.au/data/api/3/action/package_search?q=business&rows=5",
+      "http_code": "503",
+      "usable": false,
+      "bytes": 211725,
+      "sha256": "20b300b316c1a3a31c200fe32b5ee0356695337b5ad74ef54a40e7bb9f9c86a8",
+      "status": "source unavailable (HTTP 503)"
+    },
+    {
+      "name": "Australian Bureau of Statistics",
+      "label": "abs_api",
+      "url": "https://api.abs.gov.au/",
+      "http_code": "000",
+      "usable": false,
+      "bytes": 0,
+      "sha256": null,
+      "status": "source unavailable (HTTP 000)"
+    },
+    {
+      "name": "Data.NSW",
+      "label": "data_nsw_ckan",
+      "url": "https://data.nsw.gov.au/data/api/3/action/package_search?q=licence&rows=3",
+      "http_code": "200",
+      "usable": true,
+      "bytes": 97977,
+      "sha256": "8bc11e9e863a0983091ed56020b8cc5d02084c5cce06c543d5a7debb0492b137",
+      "status": "Catalogue record available"
+    }
+  ]
+}
+</script>
+<script>
+const byId = id => document.getElementById(id);
+const json = byId('data').textContent.slice(1);
+byId('download').href = URL.createObjectURL(new Blob([json], {type:'application/json'}));
+let clearFeedback;
+byId('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(byId('url').textContent);
+    byId('feedback').textContent = 'URL copied';
+  } catch {
+    getSelection().selectAllChildren(byId('url'));
+    byId('feedback').textContent = 'URL selected for copying';
+  }
+  clearTimeout(clearFeedback);
+  clearFeedback = setTimeout(() => byId('feedback').textContent = '', 2500);
+});
+const links = [...document.querySelectorAll('nav a')];
+function markSection() {
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  let active = byId('fields').getBoundingClientRect().top <= 130 ? '#fields' : '#overview';
+  if (bottom && scrollY > 0) active = location.hash === '#fields' ? '#fields' : '#sources';
+  for (const link of links) {
+    if (link.hash === active) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll',markSection,{passive:true});
+addEventListener('hashchange',markSection);
+addEventListener('resize',markSection);
+markSection();
+</script>
+</body>
+</html>
